@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: payment-service
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:payment_db}
+    username: ${DB_USER:clothing_store}
+    password: ${DB_PASSWORD:clothing_store}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: false
+
+  jooq:
+    sql-dialect: POSTGRES
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+    consumer:
+      group-id: payment-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+server:
+  port: ${SERVER_PORT:8084}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+paypal:
+  # Sandbox credentials — replace with live credentials in production
+  # Get yours at: https://developer.paypal.com/dashboard/applications/sandbox
+  client-id: ${PAYPAL_CLIENT_ID}
+  client-secret: ${PAYPAL_CLIENT_SECRET}
+  # Switch to https://api-m.paypal.com for production
+  base-url: ${PAYPAL_BASE_URL:https://api-m.sandbox.paypal.com}
+  # Default currency — PayPal does not support RSD, use EUR or USD
+  default-currency: ${PAYPAL_DEFAULT_CURRENCY:EUR}
+  brand-name: ${PAYPAL_BRAND_NAME:Clothing Store}
+
+logging:
+  level:
+    com.clothingstore: DEBUG

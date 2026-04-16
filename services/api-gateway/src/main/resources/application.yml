@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      # ── Routes ───────────────────────────────────────────────────────────────
+      routes:
+        - id: user-service
+          uri: http://${USER_SERVICE_HOST:user-service}:${USER_SERVICE_PORT:8083}
+          predicates:
+            - Path=/api/v1/auth/**
+
+        - id: product-service
+          uri: http://${PRODUCT_SERVICE_HOST:product-service}:${PRODUCT_SERVICE_PORT:8081}
+          predicates:
+            - Path=/api/v1/products/**, /api/v1/categories/**
+
+        - id: order-service
+          uri: http://${ORDER_SERVICE_HOST:order-service}:${ORDER_SERVICE_PORT:8082}
+          predicates:
+            - Path=/api/v1/orders/**
+
+        - id: payment-service
+          uri: http://${PAYMENT_SERVICE_HOST:payment-service}:${PAYMENT_SERVICE_PORT:8084}
+          predicates:
+            - Path=/api/v1/payments/**
+
+      # ── CORS — configured once here, not in individual services ──────────────
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "${ALLOWED_ORIGINS:*}"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            exposedHeaders:
+              - Authorization
+            allowCredentials: false
+            maxAge: 3600
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+jwt:
+  # Must match the secret used by user-service
+  secret: ${JWT_SECRET:Y2xvdGhpbmctc3RvcmUtand0LXNlY3JldC1rZXktY2hhbmdlLW1lLWluLXByb2R1Y3Rpb24tYXQtbGVhc3QtMjU2Yml0cw==}
+
+logging:
+  level:
+    com.clothingstore: DEBUG

@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: user-service
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:user_db}
+    username: ${DB_USER:clothing_store}
+    password: ${DB_PASSWORD:clothing_store}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  jooq:
+    sql-dialect: POSTGRES
+
+server:
+  port: ${SERVER_PORT:8083}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+jwt:
+  # IMPORTANT: override this in production with a strong random secret.
+  # Generate one with: openssl rand -base64 64
+  secret: ${JWT_SECRET:Y2xvdGhpbmctc3RvcmUtand0LXNlY3JldC1rZXktY2hhbmdlLW1lLWluLXByb2R1Y3Rpb24tYXQtbGVhc3QtMjU2Yml0cw==}
+  expiration-hours: ${JWT_EXPIRATION_HOURS:24}
+
+logging:
+  level:
+    com.clothingstore: DEBUG

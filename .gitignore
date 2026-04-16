@@ -1,0 +1,48 @@
+# ── Java / Maven ──────────────────────────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+.mvn/wrapper/maven-wrapper.jar
+
+# ── Spring ────────────────────────────────────────────────────────────────────
+*.log
+logs/
+application-local.yml
+application-local.yaml
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+*.swp
+*.swo
+*~
+
+# ── Docker / secrets ──────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+docker-compose.override.yml
+
+# ── Node / Next.js (storefront) ───────────────────────────────────────────────
+node_modules/
+.next/
+out/
+dist/
+.npm
+.vercel
+
+# ── Runtime uploads (product images) ─────────────────────────────────────────
+services/product-service/uploads/
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

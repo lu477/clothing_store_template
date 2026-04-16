@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <style>
+    body { font-family: Arial, sans-serif; color: #333; max-width: 600px; margin: 0 auto; }
+    .header { background: #27ae60; color: #fff; padding: 24px; text-align: center; }
+    .body { padding: 32px 24px; }
+    .amount { font-size: 28px; font-weight: bold; color: #27ae60; margin: 16px 0; }
+    .footer { background: #f5f5f5; padding: 16px 24px; font-size: 12px; color: #999; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Payment Confirmed</h1>
+  </div>
+  <div class="body">
+    <p>Great news! Your payment for order <strong>#<span th:text="${orderId}"></span></strong> has been successfully processed.</p>
+    <p class="amount"><span th:text="${currency}"></span> <span th:text="${amount}"></span></p>
+    <p>Your order is now being prepared. We'll keep you updated on its progress.</p>
+  </div>
+  <div class="footer">
+    <p>Clothing Store · If you have questions, reply to this email.</p>
+  </div>
+</body>
+</html>
